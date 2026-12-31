@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#14070b">
+  <title>С Новым 2027 годом · Год Огненной Козы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="snow-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" class="fx-canvas fx-canvas--top" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <!-- Screen 1: Cover -->
+    <section id="screen-cover" class="screen screen--cover" hidden>
+      <div class="cover-backdrop" aria-hidden="true">
+        <img id="cover-hero-img" src="assets/img/bg-hero.webp" alt="" decoding="async">
+        <div class="cover-scrim"></div>
+      </div>
+
+      <div class="cover-content">
+        <p class="event-subtitle" id="event-title">С Новым 2027 годом · Год Огненной Козы</p>
+        <h1 class="cover-title">Для <span id="cover-guest-name">Гостя</span></h1>
+        <p class="cover-lead">Персональная новогодняя открытка и тёплое предсказание на 2027 год уже ждут внутри.</p>
+        <button id="btn-open" type="button" class="btn btn--gold btn--hero">
+          Открыть подарок 2027
+        </button>
+      </div>
+    </section>
+
+    <!-- Screen 2: Greeting Card -->
+    <section id="screen-card" class="screen screen--card" hidden>
+      <div class="card-stack">
+        <figure class="portrait-frame">
+          <img id="card-image" src="" alt="" decoding="async">
+          <div id="card-image-fallback" class="portrait-fallback" hidden aria-hidden="true">
+            <span>2027</span>
+          </div>
+        </figure>
+
+        <article class="glass-panel greeting-panel">
+          <h2 id="card-greeting-title" class="greeting-title"></h2>
+          <p id="card-greeting-text" class="greeting-text"></p>
+        </article>
+
+        <div class="glass-panel audio-player" aria-label="Праздничная мелодия">
+          <button id="audio-toggle" type="button" class="audio-btn" aria-label="Воспроизвести мелодию" aria-pressed="false">
+            <svg id="icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.5v13l11-6.5z"></path>
+            </svg>
+            <svg id="icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" hidden aria-hidden="true">
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z"></path>
+            </svg>
+          </button>
+
+          <div class="audio-track">
+            <div class="audio-meta">
+              <span id="audio-title" class="audio-title">Праздничная мелодия</span>
+              <span id="audio-time" class="audio-time">0:00 / 0:00</span>
+            </div>
+            <input id="audio-seek" class="audio-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Прогресс воспроизведения">
+          </div>
+        </div>
+
+        <button id="btn-to-scratch" type="button" class="btn btn--gold btn--full">
+          Стереть предсказание на 2027
+        </button>
+      </div>
+    </section>
+
+    <!-- Screen 3: Scratch-off Prediction -->
+    <section id="screen-scratch" class="screen screen--scratch" hidden>
+      <div class="scratch-stack">
+        <header class="scratch-header">
+          <h2 class="section-title">Предсказание на 2027</h2>
+          <p id="scratch-status" class="scratch-subtitle">Сотрите золотой слой пальцем, чтобы открыть послание Огненной Козы.</p>
+        </header>
+
+        <div id="scratch-box" class="glass-panel scratch-box">
+          <div class="scratch-reveal" aria-live="polite">
+            <h3 id="prediction-title" class="prediction-title"></h3>
+            <p id="prediction-text" class="prediction-text"></p>
+          </div>
+          <canvas id="scratch-canvas" class="scratch-canvas"></canvas>
+        </div>
+
+        <div class="scratch-actions">
+          <button id="btn-scratch-reset" type="button" class="btn btn--ghost">
+            Стереть ещё раз
+          </button>
+          <button id="btn-back-card" type="button" class="btn btn--gold">
+            Назад к открытке
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fallback: Invalid or Missing ?g= code -->
+    <section id="screen-fallback" class="screen screen--center" hidden>
+      <div class="glass-panel fallback-card">
+        <div class="ornament-ring" aria-hidden="true">2027</div>
+        <h1 class="fallback-title" id="fallback-title">Отсканируй свой QR-код на карточке</h1>
+        <p class="fallback-text" id="fallback-text">
+          Каждая персональная карточка за столом открывает уникальное поздравление и предсказание на год Огненной Козы.
+        </p>
+      </div>
+    </section>
+
+    <!-- Admin Preview: ?admin=1 -->
+    <section id="screen-admin" class="screen screen--admin" hidden>
+      <header class="admin-header">
+        <h1 class="section-title">Все гости · 2027</h1>
+        <p class="scratch-subtitle">Нажмите на карточку, чтобы проверить персональную открытку и скретч-слой.</p>
+      </header>
+      <div id="admin-grid" class="admin-grid"></div>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
