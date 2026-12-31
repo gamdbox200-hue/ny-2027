@@ -194,15 +194,110 @@
     let chimeStepIndex = 0;
     let nextNoteAt = 0;
 
-    // Gentle festive celesta-like melody (Hz, duration in sec)
-    const melody = [
-      [523.25, 0.5], [659.25, 0.5], [783.99, 0.5], [1046.5, 1.0],
-      [987.77, 0.5], [783.99, 0.5], [659.25, 1.0],
-      [587.33, 0.5], [659.25, 0.5], [783.99, 0.5], [880.0, 1.0],
-      [783.99, 0.5], [659.25, 0.5], [523.25, 1.5],
-      [659.25, 0.5], [783.99, 0.5], [987.77, 0.5], [1046.5, 1.2],
-      [880.0, 0.5], [783.99, 0.5], [659.25, 0.8], [523.25, 1.7],
-    ];
+    // 9 distinct soft festive themes keyed by guest id (Hz, duration sec)
+    const guestThemes = {
+      'guest-01': {
+        wave: 'sine',
+        cutoff: 1800,
+        gain: 0.06,
+        notes: [
+          [523.25, 0.55], [659.25, 0.55], [783.99, 0.55], [1046.5, 1.05],
+          [987.77, 0.55], [783.99, 0.55], [659.25, 1.05],
+          [587.33, 0.55], [659.25, 0.55], [783.99, 0.55], [880.0, 1.05],
+          [783.99, 0.55], [659.25, 0.55], [523.25, 1.4],
+        ],
+      },
+      'guest-02': {
+        wave: 'triangle',
+        cutoff: 1200,
+        gain: 0.048,
+        notes: [
+          [293.66, 0.65], [349.23, 0.65], [440.0, 0.65], [523.25, 1.0],
+          [493.88, 0.65], [440.0, 0.65], [392.0, 1.0],
+          [349.23, 0.65], [440.0, 0.65], [523.25, 0.65], [440.0, 1.0],
+          [392.0, 0.65], [349.23, 0.65], [293.66, 1.35],
+        ],
+      },
+      'guest-03': {
+        wave: 'sine',
+        cutoff: 1500,
+        gain: 0.055,
+        notes: [
+          [392.0, 0.6], [493.88, 0.6], [587.33, 0.6], [783.99, 1.1],
+          [698.46, 0.6], [587.33, 0.6], [493.88, 1.0],
+          [440.0, 0.6], [523.25, 0.6], [659.25, 0.6], [587.33, 1.0],
+          [493.88, 0.6], [440.0, 0.6], [392.0, 1.4],
+        ],
+      },
+      'guest-04': {
+        wave: 'sine',
+        cutoff: 2000,
+        gain: 0.05,
+        notes: [
+          [659.25, 0.45], [783.99, 0.45], [987.77, 0.45], [783.99, 0.45],
+          [880.0, 0.9], [739.99, 0.45], [659.25, 0.9],
+          [587.33, 0.45], [659.25, 0.45], [783.99, 0.9],
+          [659.25, 0.45], [587.33, 0.45], [493.88, 1.2],
+        ],
+      },
+      'guest-05': {
+        wave: 'triangle',
+        cutoff: 1350,
+        gain: 0.052,
+        notes: [
+          [329.63, 0.5], [415.3, 0.5], [493.88, 0.5], [659.25, 0.95],
+          [554.37, 0.5], [493.88, 0.5], [415.3, 0.9],
+          [440.0, 0.5], [554.37, 0.5], [659.25, 0.5], [554.37, 0.9],
+          [493.88, 0.5], [415.3, 0.5], [329.63, 1.3],
+        ],
+      },
+      'guest-06': {
+        wave: 'sine',
+        cutoff: 1650,
+        gain: 0.056,
+        notes: [
+          [349.23, 0.65], [440.0, 0.65], [523.25, 0.65], [587.33, 1.05],
+          [523.25, 0.65], [440.0, 0.65], [392.0, 1.0],
+          [440.0, 0.65], [523.25, 0.65], [659.25, 0.65], [523.25, 1.0],
+          [440.0, 0.65], [392.0, 0.65], [349.23, 1.35],
+        ],
+      },
+      'guest-07': {
+        wave: 'sine',
+        cutoff: 1400,
+        gain: 0.054,
+        notes: [
+          [440.0, 0.7], [523.25, 0.7], [659.25, 0.7], [523.25, 0.7],
+          [587.33, 1.1], [493.88, 0.7], [440.0, 1.1],
+          [392.0, 0.7], [440.0, 0.7], [523.25, 1.1],
+          [493.88, 0.7], [440.0, 0.7], [329.63, 1.4],
+        ],
+      },
+      'guest-08': {
+        wave: 'triangle',
+        cutoff: 1700,
+        gain: 0.046,
+        notes: [
+          [587.33, 0.42], [739.99, 0.42], [880.0, 0.42], [739.99, 0.42],
+          [987.77, 0.84], [880.0, 0.42], [739.99, 0.84],
+          [659.25, 0.42], [739.99, 0.42], [880.0, 0.84],
+          [739.99, 0.42], [659.25, 0.42], [587.33, 1.2],
+        ],
+      },
+      'guest-09': {
+        wave: 'sine',
+        cutoff: 1550,
+        gain: 0.052,
+        notes: [
+          [493.88, 0.58], [587.33, 0.58], [739.99, 0.58], [659.25, 0.95],
+          [587.33, 0.58], [493.88, 0.58], [440.0, 0.95],
+          [493.88, 0.58], [659.25, 0.58], [739.99, 0.58], [659.25, 0.95],
+          [587.33, 0.58], [554.37, 0.58], [493.88, 1.35],
+        ],
+      },
+    };
+    let activeTheme = guestThemes['guest-01'];
+    let melody = activeTheme.notes;
 
     function ensureAudioCtx() {
       if (!audioCtx) {
@@ -219,32 +314,26 @@
       if (!audioCtx) return;
       const now = when;
       const osc = audioCtx.createOscillator();
-      const harmonic = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
       const gain = audioCtx.createGain();
 
-      osc.type = 'sine';
+      osc.type = activeTheme.wave || 'sine';
       osc.frequency.setValueAtTime(freq, now);
 
-      harmonic.type = 'triangle';
-      harmonic.frequency.setValueAtTime(freq * 2, now);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(activeTheme.cutoff || 1600, now);
 
+      const peak = activeTheme.gain || 0.055;
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.45, dur * 1.35));
+      gain.gain.exponentialRampToValueAtTime(peak, now + 0.035);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.5, dur * 1.45));
 
-      const harmGain = audioCtx.createGain();
-      harmGain.gain.setValueAtTime(0.03, now);
-      harmGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
-
-      osc.connect(gain);
-      harmonic.connect(harmGain);
-      harmGain.connect(gain);
+      osc.connect(filter);
+      filter.connect(gain);
       gain.connect(audioCtx.destination);
 
       osc.start(now);
-      harmonic.start(now);
-      osc.stop(now + Math.max(0.5, dur * 1.4));
-      harmonic.stop(now + 0.4);
+      osc.stop(now + Math.max(0.55, dur * 1.5));
     }
 
     function updateUi(isPlaying, current, total) {
@@ -276,7 +365,7 @@
       const ctx = ensureAudioCtx();
       if (!ctx) return;
       mode = 'chime';
-      els.audioTitle.textContent = `${baseTitle} · перезвон`;
+      els.audioTitle.textContent = baseTitle;
       if (chimeElapsed >= chimeDuration) {
         chimeElapsed = 0;
         chimeStepIndex = 0;
@@ -354,6 +443,11 @@
     });
 
     function init(guest, defaultAudio) {
+      activeTheme = guestThemes[guest.id] || guestThemes['guest-01'];
+      melody = activeTheme.notes;
+      chimeDuration = Math.max(8, Math.round(melody.reduce((sum, n) => sum + n[1], 0)));
+      chimeElapsed = 0;
+      chimeStepIndex = 0;
       primarySrc = guest.audio || '';
       fallbackSrc = defaultAudio && defaultAudio !== primarySrc ? defaultAudio : '';
       baseTitle = guest.audioTitle || 'Праздничная мелодия';
@@ -608,11 +702,7 @@
         nameEl.className = 'admin-name';
         nameEl.textContent = guest.name;
 
-        const codeEl = document.createElement('span');
-        codeEl.className = 'admin-code';
-        codeEl.textContent = `?g=${guest.code}`;
-
-        body.append(nameEl, codeEl);
+        body.append(nameEl);
         link.append(thumbWrap, body);
         els.adminGrid.append(link);
       }

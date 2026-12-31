@@ -611,7 +611,7 @@ body {
 
 .admin-thumb {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   background: radial-gradient(circle at 50% 40%, rgba(122, 23, 46, 0.5), rgba(16, 7, 11, 0.95));
 }
@@ -620,6 +620,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 15%;
   display: block;
 }
 

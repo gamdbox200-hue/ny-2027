@@ -161,10 +161,6 @@ def render_card(
 
     sub_font = load_font(reg_fonts, 33)
     draw.text((CARD_W // 2, name_y + 58), "Наведи камеру телефона", fill=35, font=sub_font, anchor="mm")
-
-    # Small host matching code tag in bottom-right corner
-    tag_font = load_font(reg_fonts, 26)
-    draw.text((CARD_W - 54, CARD_H - 48), f"#{guest['code']}", fill=70, font=tag_font, anchor="rb")
     return card
 
 
