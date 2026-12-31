@@ -194,105 +194,118 @@
     let chimeStepIndex = 0;
     let nextNoteAt = 0;
 
-    // 9 distinct soft festive themes keyed by guest id (Hz, duration sec)
+    // 9 distinct recognizable festive motifs (polyphonic: [freq|freqs[], dur, bassFreq?])
     const guestThemes = {
+      // Jingle Bells — soft music box
       'guest-01': {
         wave: 'sine',
-        cutoff: 1800,
-        gain: 0.06,
-        notes: [
-          [523.25, 0.55], [659.25, 0.55], [783.99, 0.55], [1046.5, 1.05],
-          [987.77, 0.55], [783.99, 0.55], [659.25, 1.05],
-          [587.33, 0.55], [659.25, 0.55], [783.99, 0.55], [880.0, 1.05],
-          [783.99, 0.55], [659.25, 0.55], [523.25, 1.4],
-        ],
-      },
-      'guest-02': {
-        wave: 'triangle',
-        cutoff: 1200,
-        gain: 0.048,
-        notes: [
-          [293.66, 0.65], [349.23, 0.65], [440.0, 0.65], [523.25, 1.0],
-          [493.88, 0.65], [440.0, 0.65], [392.0, 1.0],
-          [349.23, 0.65], [440.0, 0.65], [523.25, 0.65], [440.0, 1.0],
-          [392.0, 0.65], [349.23, 0.65], [293.66, 1.35],
-        ],
-      },
-      'guest-03': {
-        wave: 'sine',
-        cutoff: 1500,
-        gain: 0.055,
-        notes: [
-          [392.0, 0.6], [493.88, 0.6], [587.33, 0.6], [783.99, 1.1],
-          [698.46, 0.6], [587.33, 0.6], [493.88, 1.0],
-          [440.0, 0.6], [523.25, 0.6], [659.25, 0.6], [587.33, 1.0],
-          [493.88, 0.6], [440.0, 0.6], [392.0, 1.4],
-        ],
-      },
-      'guest-04': {
-        wave: 'sine',
-        cutoff: 2000,
+        cutoff: 1600,
         gain: 0.05,
         notes: [
-          [659.25, 0.45], [783.99, 0.45], [987.77, 0.45], [783.99, 0.45],
-          [880.0, 0.9], [739.99, 0.45], [659.25, 0.9],
-          [587.33, 0.45], [659.25, 0.45], [783.99, 0.9],
-          [659.25, 0.45], [587.33, 0.45], [493.88, 1.2],
+          [659.25, 0.35, 261.63], [659.25, 0.35], [659.25, 0.7],
+          [659.25, 0.35, 261.63], [659.25, 0.35], [659.25, 0.7],
+          [659.25, 0.35, 261.63], [783.99, 0.35], [523.25, 0.5], [587.33, 0.25], [659.25, 1.1],
+          [698.46, 0.35, 174.61], [698.46, 0.35], [698.46, 0.5], [698.46, 0.25],
+          [698.46, 0.35, 261.63], [659.25, 0.35], [659.25, 0.35], [659.25, 0.2], [659.25, 0.2],
+          [659.25, 0.35, 196.0], [587.33, 0.35], [587.33, 0.35], [659.25, 0.35], [587.33, 0.7], [783.99, 0.8],
         ],
       },
-      'guest-05': {
+      // Warm Lo-Fi New Year Jazz chords (Dm9 -> G13 -> Cmaj9 -> A7)
+      'guest-02': {
         wave: 'triangle',
+        cutoff: 950,
+        gain: 0.032,
+        notes: [
+          [[293.66, 349.23, 440.0, 523.25, 659.25], 1.8, 146.83],
+          [[392.0, 493.88, 587.33, 659.25, 783.99], 1.8, 196.0],
+          [[261.63, 329.63, 392.0, 493.88, 587.33], 1.8, 130.81],
+          [[220.0, 277.18, 329.63, 392.0, 493.88], 1.8, 110.0],
+        ],
+      },
+      // В лесу родилась ёлочка — warm electric piano
+      'guest-03': {
+        wave: 'triangle',
+        cutoff: 1200,
+        gain: 0.045,
+        notes: [
+          [261.63, 0.45, 130.81], [440.0, 0.45], [440.0, 0.45], [392.0, 0.45],
+          [440.0, 0.45, 174.61], [349.23, 0.45], [261.63, 0.45], [261.63, 0.45],
+          [261.63, 0.45, 130.81], [440.0, 0.45], [440.0, 0.45], [466.16, 0.45],
+          [392.0, 0.45, 196.0], [523.25, 1.1],
+        ],
+      },
+      // Щедрик / Carol of the Bells — soft kalimba ostinato
+      'guest-04': {
+        wave: 'sine',
+        cutoff: 1500,
+        gain: 0.048,
+        notes: [
+          [659.25, 0.3, 164.81], [622.25, 0.16], [659.25, 0.16], [523.25, 0.3],
+          [659.25, 0.3, 146.83], [622.25, 0.16], [659.25, 0.16], [523.25, 0.3],
+          [659.25, 0.3, 130.81], [622.25, 0.16], [659.25, 0.16], [523.25, 0.3],
+          [659.25, 0.3, 123.47], [622.25, 0.16], [659.25, 0.16], [523.25, 0.45],
+        ],
+      },
+      // We Wish You a Merry Christmas — warm marimba
+      'guest-05': {
+        wave: 'sine',
         cutoff: 1350,
         gain: 0.052,
         notes: [
-          [329.63, 0.5], [415.3, 0.5], [493.88, 0.5], [659.25, 0.95],
-          [554.37, 0.5], [493.88, 0.5], [415.3, 0.9],
-          [440.0, 0.5], [554.37, 0.5], [659.25, 0.5], [554.37, 0.9],
-          [493.88, 0.5], [415.3, 0.5], [329.63, 1.3],
+          [392.0, 0.38, 196.0], [523.25, 0.38], [523.25, 0.2], [587.33, 0.2], [523.25, 0.2], [493.88, 0.2],
+          [440.0, 0.38, 220.0], [440.0, 0.38], [440.0, 0.38],
+          [587.33, 0.38, 146.83], [587.33, 0.2], [659.25, 0.2], [587.33, 0.2], [523.25, 0.2],
+          [493.88, 0.38, 196.0], [392.0, 0.38], [392.0, 0.38],
+          [659.25, 0.38, 130.81], [659.25, 0.2], [698.46, 0.2], [659.25, 0.2], [587.33, 0.2],
+          [523.25, 0.38, 174.61], [440.0, 0.38], [392.0, 0.2], [392.0, 0.2],
+          [440.0, 0.38, 196.0], [587.33, 0.38], [493.88, 0.38], [523.25, 0.9],
         ],
       },
+      // Зимний вальс 3/4 — gentle waltz with warm chords
       'guest-06': {
-        wave: 'sine',
-        cutoff: 1650,
-        gain: 0.056,
+        wave: 'triangle',
+        cutoff: 1150,
+        gain: 0.036,
         notes: [
-          [349.23, 0.65], [440.0, 0.65], [523.25, 0.65], [587.33, 1.05],
-          [523.25, 0.65], [440.0, 0.65], [392.0, 1.0],
-          [440.0, 0.65], [523.25, 0.65], [659.25, 0.65], [523.25, 1.0],
-          [440.0, 0.65], [392.0, 0.65], [349.23, 1.35],
+          [523.25, 0.45, 130.81], [[329.63, 392.0], 0.45], [[329.63, 392.0], 0.45],
+          [587.33, 0.45, 196.0], [[392.0, 493.88], 0.45], [[392.0, 493.88], 0.45],
+          [659.25, 0.45, 174.61], [[349.23, 440.0], 0.45], [[349.23, 440.0], 0.45],
+          [523.25, 0.9, 130.81], [[329.63, 392.0], 0.45],
         ],
       },
+      // Тихая ночь / Silent Night — soft lullaby harp
       'guest-07': {
         wave: 'sine',
-        cutoff: 1400,
-        gain: 0.054,
+        cutoff: 1250,
+        gain: 0.048,
         notes: [
-          [440.0, 0.7], [523.25, 0.7], [659.25, 0.7], [523.25, 0.7],
-          [587.33, 1.1], [493.88, 0.7], [440.0, 1.1],
-          [392.0, 0.7], [440.0, 0.7], [523.25, 1.1],
-          [493.88, 0.7], [440.0, 0.7], [329.63, 1.4],
+          [392.0, 0.6, 130.81], [440.0, 0.22], [392.0, 0.42], [329.63, 1.0],
+          [392.0, 0.6, 130.81], [440.0, 0.22], [392.0, 0.42], [329.63, 1.0],
+          [587.33, 0.7, 196.0], [587.33, 0.4], [493.88, 1.0],
+          [523.25, 0.7, 130.81], [523.25, 0.4], [392.0, 1.1],
         ],
       },
+      // Deck the Halls — warm pizzicato bounce
       'guest-08': {
         wave: 'triangle',
-        cutoff: 1700,
-        gain: 0.046,
+        cutoff: 1400,
+        gain: 0.042,
         notes: [
-          [587.33, 0.42], [739.99, 0.42], [880.0, 0.42], [739.99, 0.42],
-          [987.77, 0.84], [880.0, 0.42], [739.99, 0.84],
-          [659.25, 0.42], [739.99, 0.42], [880.0, 0.84],
-          [739.99, 0.42], [659.25, 0.42], [587.33, 1.2],
+          [523.25, 0.36, 130.81], [493.88, 0.18], [440.0, 0.36], [392.0, 0.36],
+          [349.23, 0.36, 174.61], [392.0, 0.36], [440.0, 0.36], [349.23, 0.36],
+          [392.0, 0.18, 196.0], [440.0, 0.18], [493.88, 0.18], [392.0, 0.18], [440.0, 0.36], [392.0, 0.18], [349.23, 0.36], [329.63, 0.36], [261.63, 0.7],
         ],
       },
+      // Auld Lang Syne — mellow warm piano
       'guest-09': {
         wave: 'sine',
-        cutoff: 1550,
-        gain: 0.052,
+        cutoff: 1300,
+        gain: 0.048,
         notes: [
-          [493.88, 0.58], [587.33, 0.58], [739.99, 0.58], [659.25, 0.95],
-          [587.33, 0.58], [493.88, 0.58], [440.0, 0.95],
-          [493.88, 0.58], [659.25, 0.58], [739.99, 0.58], [659.25, 0.95],
-          [587.33, 0.58], [554.37, 0.58], [493.88, 1.35],
+          [261.63, 0.45, 130.81], [349.23, 0.65, 174.61], [349.23, 0.25], [349.23, 0.45],
+          [440.0, 0.45, 174.61], [392.0, 0.65, 130.81], [349.23, 0.25], [392.0, 0.45],
+          [440.0, 0.45, 174.61], [349.23, 0.65], [349.23, 0.25], [440.0, 0.45],
+          [523.25, 0.45, 130.81], [587.33, 1.1, 233.08],
         ],
       },
     };
@@ -310,30 +323,45 @@
       return audioCtx;
     }
 
-    function playChimeNote(freq, dur, when) {
-      if (!audioCtx) return;
-      const now = when;
+    function playTone(freq, dur, when, peak, wave, cutoff) {
+      if (!audioCtx || !freq) return;
       const osc = audioCtx.createOscillator();
       const filter = audioCtx.createBiquadFilter();
       const gain = audioCtx.createGain();
 
-      osc.type = activeTheme.wave || 'sine';
-      osc.frequency.setValueAtTime(freq, now);
+      osc.type = wave;
+      osc.frequency.setValueAtTime(freq, when);
 
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(activeTheme.cutoff || 1600, now);
+      filter.frequency.setValueAtTime(cutoff, when);
 
-      const peak = activeTheme.gain || 0.055;
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(peak, now + 0.035);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.5, dur * 1.45));
+      gain.gain.setValueAtTime(0.0001, when);
+      gain.gain.exponentialRampToValueAtTime(peak, when + 0.035);
+      gain.gain.exponentialRampToValueAtTime(0.0001, when + Math.max(0.42, dur * 1.45));
 
       osc.connect(filter);
       filter.connect(gain);
       gain.connect(audioCtx.destination);
 
-      osc.start(now);
-      osc.stop(now + Math.max(0.55, dur * 1.5));
+      osc.start(when);
+      osc.stop(when + Math.max(0.46, dur * 1.5));
+    }
+
+    function playChimeNote(freqOrChord, dur, when, bassFreq) {
+      const wave = activeTheme.wave || 'sine';
+      const cutoff = activeTheme.cutoff || 1400;
+      const peak = activeTheme.gain || 0.048;
+      if (Array.isArray(freqOrChord)) {
+        const chordPeak = peak / Math.max(1.8, freqOrChord.length * 0.65);
+        for (const f of freqOrChord) {
+          playTone(f, dur, when, chordPeak, wave, cutoff);
+        }
+      } else {
+        playTone(freqOrChord, dur, when, peak, wave, cutoff);
+      }
+      if (bassFreq) {
+        playTone(bassFreq, dur * 1.6, when, peak * 0.65, 'sine', 600);
+      }
     }
 
     function updateUi(isPlaying, current, total) {
@@ -384,8 +412,8 @@
         chimeElapsed += 0.1;
         let scheduled = 0;
         while (nextNoteAt < now + 0.25 && scheduled < 8) {
-          const [freq, dur] = melody[chimeStepIndex % melody.length];
-          playChimeNote(freq, dur, nextNoteAt);
+          const [freq, dur, bassFreq] = melody[chimeStepIndex % melody.length];
+          playChimeNote(freq, dur, nextNoteAt, bassFreq);
           nextNoteAt += dur;
           chimeStepIndex += 1;
           scheduled += 1;
@@ -659,7 +687,7 @@
 
     let data;
     try {
-      const resp = await fetch('data/guests.json', { cache: 'no-store' });
+      const resp = await fetch('data/guests.json?v=3', { cache: 'no-store' });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       data = await resp.json();
     } catch (err) {
